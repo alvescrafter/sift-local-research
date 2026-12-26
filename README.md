@@ -64,6 +64,24 @@ The browser tests mock backend APIs and exercise real chat streaming, editable r
 
 Only successfully extracted sources can receive `[S1]`-style IDs. Unknown model-generated markers remain unlinked and produce warnings. A valid marker proves registry membership, not factual support; inspect passages and assess claims separately.
 
+## Netlify deployment (frontend)
+
+The repository includes `netlify.toml`. In Netlify, choose **Add new project → Import an existing project → GitHub → alvescrafter/sift-local-research**. Netlify detects these settings:
+
+- **Build command:** `npm --prefix frontend ci && npm --prefix frontend run build`
+- **Publish directory:** `frontend/dist`
+- **Node:** 22
+
+Set this environment variable in **Site configuration → Environment variables** before deploying:
+
+```dotenv
+VITE_API_BASE_URL=https://your-fastapi-service.example.com/api
+```
+
+Deploy FastAPI separately on a service that supports long-lived streaming responses and persistent storage. On that backend, set `FRONTEND_ORIGINS` to your exact Netlify URL, for example `https://your-site.netlify.app`, and use HTTPS. Do not expose a local Ollama/LM Studio server or an unauthenticated private research backend to the public Internet.
+
+Without `VITE_API_BASE_URL`, the UI uses the same-origin `/api` path. **Netlify's static hosting cannot run the included FastAPI backend.** Without a separately deployed backend, the hosted page can load but chat, research, settings, and persistence will not work. Netlify Functions would require a separate backend rewrite.
+
 ## Optional search APIs
 
 Set keys in `.env`, enable the corresponding provider in Settings, and restart the backend. Secrets are not returned by the settings API or included in Markdown exports.

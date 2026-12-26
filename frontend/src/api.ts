@@ -2,11 +2,10 @@ import type {
   ChatRequest, Conversation, ConversationDetail, CreateConversation, ModelInfo,
   PlanResponse, ProviderHealth, ProviderKind, ResearchReport, ResearchRequest, Settings, StreamEvent,
 } from './apiTypes';
-
-const API_ROOT = '/api';
+import { apiUrl } from './config';
 
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_ROOT}${path}`, {
+  const response = await fetch(apiUrl(path), {
     ...init,
     headers: { 'Content-Type': 'application/json', ...init?.headers },
   });
@@ -42,7 +41,7 @@ export async function streamRequest(
   path: string, body: ChatRequest | ResearchRequest,
   onEvent: (event: StreamEvent) => void, signal?: AbortSignal,
 ): Promise<void> {
-  const response = await fetch(`${API_ROOT}${path}`, {
+  const response = await fetch(apiUrl(path), {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body), signal,
   });
