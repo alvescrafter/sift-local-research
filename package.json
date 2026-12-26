@@ -1,0 +1,14 @@
+{
+  "name": "research-chat-development",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": ".\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8000",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix frontend test -- --run && .\\.venv\\Scripts\\python.exe -m pytest backend/tests"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

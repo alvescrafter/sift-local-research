@@ -1,0 +1,1 @@
+{"status":302,"url":"https://example.com/redirect","headers":{"location":"http://127.0.0.1:8000/private"},"expected":"unsafe_url"}

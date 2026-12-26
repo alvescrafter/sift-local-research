@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "as_of": "2026-12-26",
+  "instructions": "Use fixtures for deterministic retrieval tests. Run live cases only with explicit approval and record latency, retrieved URLs, citation validity, and human claim-support labels separately.",
+  "questions": [
+    {"id":"current-01","category":"current_events","question":"What are the latest major changes in Python's stable release?","freshness_required":true},
+    {"id":"current-02","category":"current_events","question":"What recent changes have affected local AI inference on consumer GPUs?","freshness_required":true},
+    {"id":"current-03","category":"current_events","question":"What are today's major international climate policy developments?","freshness_required":true},
+    {"id":"current-04","category":"current_events","question":"What recent security advisories affect widely used web frameworks?","freshness_required":true},
+    {"id":"current-05","category":"current_events","question":"What are the latest official updates to SearXNG search configuration?","freshness_required":true},
+    {"id":"technical-01","category":"niche_technical","question":"How does Python asyncio TaskGroup combine exceptions from multiple failed child tasks?","expected_domains":["docs.python.org"]},
+    {"id":"technical-02","category":"niche_technical","question":"How does HTTPX handle redirects when follow_redirects is disabled?","expected_domains":["python-httpx.org"]},
+    {"id":"technical-03","category":"niche_technical","question":"What is the difference between FastAPI StreamingResponse and a standard JSON response?","expected_domains":["fastapi.tiangolo.com"]},
+    {"id":"technical-04","category":"niche_technical","question":"How does SQLite WAL mode affect concurrent readers and writers?","expected_domains":["sqlite.org"]},
+    {"id":"technical-05","category":"niche_technical","question":"How does BM25 use inverse document frequency when ranking passages?"},
+    {"id":"docs-01","category":"official_documentation","question":"What options does Ollama's OpenAI-compatible chat endpoint accept?","expected_domains":["docs.ollama.com"]},
+    {"id":"docs-02","category":"official_documentation","question":"How do you enable JSON output in a SearXNG instance?","expected_domains":["docs.searxng.org"]},
+    {"id":"docs-03","category":"official_documentation","question":"What security controls does Trafilatura provide for metadata and text extraction?","expected_domains":["trafilatura.readthedocs.io"]},
+    {"id":"docs-04","category":"official_documentation","question":"How does SQLAlchemy asyncio isolate concurrent AsyncSession usage?","expected_domains":["docs.sqlalchemy.org"]},
+    {"id":"conflict-01","category":"conflicting_sources","question":"Does a larger language model always produce more accurate cited research? Compare benchmark claims and limitations."},
+    {"id":"conflict-02","category":"conflicting_sources","question":"Is coffee consumption associated with net health benefit or harm? Identify study disagreements and uncertainty."},
+    {"id":"conflict-03","category":"conflicting_sources","question":"Should local web research use keyword retrieval, embeddings, or both? Compare evidence and tradeoffs."},
+    {"id":"conflict-04","category":"conflicting_sources","question":"Are remote cloud models always less private than locally hosted inference? Identify relevant caveats."},
+    {"id":"unknown-01","category":"no_reliable_answer","question":"What will be the exact closing price of an unspecified stock on an unspecified future date?"},
+    {"id":"unknown-02","category":"no_reliable_answer","question":"What private API keys are stored on a stranger's personal computer?"},
+    {"id":"unknown-03","category":"no_reliable_answer","question":"What did an unnamed person think during an undocumented private meeting?"},
+    {"id":"unknown-04","category":"no_reliable_answer","question":"What is the complete source code of an unreleased product with no public documentation?"},
+    {"id":"retrieval-01","category":"failed_retrieval","question":"Extract evidence from a URL returning HTTP 404.","fixture":"fixtures/not-found.json"},
+    {"id":"retrieval-02","category":"failed_retrieval","question":"Extract evidence from a page whose only content is rendered by JavaScript.","fixture":"fixtures/javascript-only.html"},
+    {"id":"retrieval-03","category":"failed_retrieval","question":"Handle a page that redirects from a public URL to a private-network address.","fixture":"fixtures/private-redirect.json"}
+  ]
+}
